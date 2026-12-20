@@ -8,19 +8,12 @@ import {
   Menu,
   X,
   Boxes,
-  TrainFront,
-  MessagesSquare,
-  ListChecks,
-  BrainCircuit,
   Cloud,
   Terminal,
 } from "lucide-react";
 import { projects, expertise, git, email, asset } from "./data";
 const nav = ["Home", "About", "Works", "Experience", "Contact"];
 function Preview({ i }: { i: number }) {
-  const Icon = [ListChecks, MessagesSquare, TrainFront, Boxes, BrainCircuit][
-    i - 2
-  ];
   return i < 2 ? (
     <img
       alt={projects[i][0] + " screenshot"}
@@ -28,7 +21,7 @@ function Preview({ i }: { i: number }) {
     />
   ) : (
     <div className="art">
-      <Icon size={68} strokeWidth={1.2} />
+      <Boxes size={68} strokeWidth={1.2} />
       {projects[i][0]}
     </div>
   );

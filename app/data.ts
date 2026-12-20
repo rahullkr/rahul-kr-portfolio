@@ -19,36 +19,11 @@ export const projects = [
     "https://marketplace.visualstudio.com/items?itemName=rahul0908.solid-lld-helper",
   ],
   [
-    "TaskFlow",
-    "A full-stack application for managing tasks.",
-    "MongoDB · Express · React · Node.js",
-    "The React interface connects to an Express API running on Node.js. MongoDB stores the tasks.",
-  ],
-  [
-    "Snap-It",
-    "A social network with authenticated user interactions.",
-    "Authentication · Social networking",
-    "The project focuses on how people sign in and interact with each other through their accounts.",
-  ],
-  [
-    "Train Reservation System",
-    "A reservation backend for train bookings.",
-    "C# · REST APIs · Databases",
-    "The booking workflow connects REST endpoints to database operations that manage reservation records.",
-    "train",
-  ],
-  [
     "Inventory Management System",
     "A single place to manage products, suppliers and stock.",
     "JavaScript · HTML · SCSS",
     "The application brings order management and stock monitoring together so businesses can track the resources they have on hand.",
     "inventory_app",
-  ],
-  [
-    "Intelligent Resolution Recommender",
-    "An AI service that suggests ways to resolve support tickets.",
-    "AI · Information retrieval · Service integrations",
-    "Backend services connect ticket data to a retrieval system that finds relevant information for each recommendation.",
   ],
 ];
 export const expertise = [
