@@ -14,11 +14,6 @@ export function setupMotion() {
     gsap.timeline({scrollTrigger: {
       trigger: "#home", start: "top top", end: "bottom top", scrub: .55
     }})
-      .to(".portrait .photo", {yPercent: 22, scale: .79, rotation: -7, ease: "none"}, 0)
-      .to(".portrait .logo img", {
-        y: i => (i % 2 ? -95 : 115), rotation: i => i % 2 ? 45 : -45,
-        scale: .65, ease: "none"
-      }, 0)
       .to(".intro h1 > span", {xPercent: i => i % 2 ? 9 : -9, stagger: .08}, 0);
     gsap.from(".base span", {y: 18, opacity: 0, stagger: .09, duration: .65,
       scrollTrigger: {trigger: ".base", start: "top 98%"}});
@@ -47,9 +42,9 @@ export function setupMotion() {
   });
   media.add("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)", () => {
     const events = new AbortController();
-    document.querySelectorAll<HTMLElement>(".portrait,.offers article,.work,.base span").forEach(el => {
+    document.querySelectorAll<HTMLElement>(".intro h1 span,.offers article,.work,.base span").forEach(el => {
       const row = el.matches(".work");
-      const layer = el.querySelector<HTMLElement>(".photo img,strong,h3") || el;
+      const layer = el.querySelector<HTMLElement>("em,strong,h3") || el;
       const follow = (prop:string) => gsap.quickTo(layer,prop,{duration:.48,ease:"power3.out"});
       const x = follow("xPercent"), y = follow("yPercent"), tilt = follow("rotationY");
       gsap.set(layer,{transformPerspective:750});
@@ -69,5 +64,26 @@ export function setupMotion() {
     });
     return () => events.abort();
   });
+  media.add("(hover: none) and (prefers-reduced-motion: no-preference), (pointer: coarse) and (prefers-reduced-motion: no-preference)", () => {
+    const targets = gsap.utils.toArray<HTMLElement>(".offers article, .work, .base span, .intro h1, .certs a");
+    targets.forEach(trigger => {
+      ScrollTrigger.create({
+        trigger, start: "top 78%", end: "bottom 25%",
+        toggleClass: { targets: trigger, className: "in-view" },
+      });
+    });
+    const press = (event: PointerEvent) => {
+      const item = (event.target as Element).closest("a, button, .offers article, .base span");
+      if (item && event.pointerType !== "mouse") {
+        item.animate([{scale:"1"}, {scale:".96"}, {scale:"1"}], {duration:320, easing:"ease-out"});
+      }
+    };
+    document.addEventListener("pointerdown", press);
+    return () => {
+      document.removeEventListener("pointerdown", press);
+      targets.forEach(el => el.classList.remove("in-view"));
+    };
+  });
+
   return () => media.revert();
 }

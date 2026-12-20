@@ -364,22 +364,11 @@ export default function Page() {
       <main>
         <section id="home">
           <div className="intro">
-            <div className="available">Available for freelance projects</div>
-            <h1>
-              {["Rahul Kumar", "Freelance", "Web Developer"].map((s, i) => (
-                <span key={s}>
-                  <em>
-                    {s}
-                    {i !== 1 && <b>.</b>}
-                  </em>
-                </span>
-              ))}
-            </h1>
-            <p>
-              I build web apps, connect APIs and speed up databases. At TCS, I
-              cut device search time from five minutes to 1–2 seconds.
-            </p>
-            <div className="actions">
+          <NewTabLink className="available" href={upwork}><img src={asset + "rahul.webp"} alt="" /> Available for freelance projects <ArrowUpRight size={16} /></NewTabLink>
+          <h1><span><em>Rahul Kumar</em></span></h1>
+          <div className="role">Freelance Web Developer</div>
+          <div className="pitch">I build web apps that run fast.</div>
+          <div className="actions">
               <NewTabLink className="cta" href={upwork}>
                 Hire me on Upwork <ArrowUpRight />
               </NewTabLink>
@@ -387,16 +376,6 @@ export default function Page() {
                 View work <ArrowDown />
               </NewTabLink>
             </div>
-          </div>
-          <div className="portrait">
-            <div className="photo">
-              <img src={asset + "rahul.webp"} alt="Rahul Kumar" />
-            </div>
-            {["java", "spring", "docker", "nodejs", "postgresql"].map((n) => (
-              <div key={n} className={"logo " + n}>
-                <img src={asset + n + ".svg"} alt={n} />
-              </div>
-            ))}
           </div>
           <div className="base">
             <div>
