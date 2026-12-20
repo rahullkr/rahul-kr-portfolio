@@ -13,6 +13,10 @@ import {
 import { projects, expertise, git, email, asset } from "./data";
 const upwork = "https://www.upwork.com/freelancers/~01df5a2096782e9c5e";
 const nav = ["Home", "Services", "Works", "Experience", "Contact"];
+function NewTabLink(props: React.ComponentPropsWithoutRef<"a">) {
+  return <a {...props} target="_blank" rel="noopener noreferrer" />;
+}
+
 function Preview({ i }: { i: number }) {
   return i < 2 ? (
     <img
@@ -85,8 +89,8 @@ function Works() {
           <small>{stack}</small>
           <p>{detail}</p>
           <div className="links">
-            {url && <a href={url}>View live ↗</a>}
-            {repo && <a href={git + "/" + repo}>GitHub ↗</a>}
+            {url && <NewTabLink href={url}>View live ↗</NewTabLink>}
+            {repo && <NewTabLink href={git + "/" + repo}>GitHub ↗</NewTabLink>}
           </div>
           <Preview i={id} />
           {id === 0 && (
@@ -121,16 +125,16 @@ function Contact() {
         <p>
           Tell me what you want to build or fix, your timeline and your budget.
         </p>
-        <a className="cta" href={upwork}>
+        <NewTabLink className="cta" href={upwork}>
           Hire me on Upwork <ArrowUpRight />
-        </a>
+        </NewTabLink>
         <div className="links">
-          <a href="#message">Send a brief ↓</a>
-          <a href={git}>GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/rahul-kumar-16b085207/">
+          <NewTabLink href="#message">Send a brief ↓</NewTabLink>
+          <NewTabLink href={git}>GitHub ↗</NewTabLink>
+          <NewTabLink href="https://www.linkedin.com/in/rahul-kumar-16b085207/">
             LinkedIn ↗
-          </a>
-          <a href={"mailto:" + email}>Email ↗</a>
+          </NewTabLink>
+          <NewTabLink href={"mailto:" + email}>Email ↗</NewTabLink>
         </div>
       </div>
       <form
@@ -144,7 +148,9 @@ function Contact() {
           if (status.startsWith("Sending")) return;
           set("Sending…");
           const timer = window.setTimeout(() => {
-            set("Sending… This is taking longer than usual. Please keep this page open.");
+            set(
+              "Sending… This is taking longer than usual. Please keep this page open.",
+            );
           }, 10000);
           try {
             data.append("_subject", "Portfolio — " + data.get("subject"));
@@ -188,11 +194,11 @@ function Contact() {
           Send message <ArrowUpRight />
         </button>
         <div role="status">{status}</div>
-        <a href={"mailto:" + email}>{email}</a>
+        <NewTabLink href={"mailto:" + email}>{email}</NewTabLink>
       </form>
       <footer>
         © {new Date().getFullYear()} Rahul Kumar
-        <a href="#home">Back to top ↑</a>
+        <NewTabLink href="#home">Back to top ↑</NewTabLink>
       </footer>
     </section>
   );
@@ -259,24 +265,28 @@ export default function Page() {
           if (e.key === "Escape") toggle(false);
         }}
       >
-        <a href="#home" className="brand" onClick={() => toggle(false)}>
+        <NewTabLink
+          href="#home"
+          className="brand"
+          onClick={() => toggle(false)}
+        >
           RK<b>.</b>
-        </a>
+        </NewTabLink>
         <nav className={open ? "open" : ""}>
           {nav.map((n) => (
-            <a
+            <NewTabLink
               key={n}
               href={"#" + n.toLowerCase()}
               aria-current={current === n ? "location" : undefined}
               onClick={() => toggle(false)}
             >
               {n}
-            </a>
+            </NewTabLink>
           ))}
         </nav>
-        <a className="resume" href={asset + "resume.pdf"} target="_blank">
+        <NewTabLink className="resume" href={asset + "resume.pdf"}>
           Resume <ArrowUpRight size={17} />
-        </a>
+        </NewTabLink>
         <button
           className="menu"
           aria-label="Navigation"
@@ -305,12 +315,12 @@ export default function Page() {
               cut device search time from five minutes to 1–2 seconds.
             </p>
             <div className="actions">
-              <a className="cta" href={upwork}>
+              <NewTabLink className="cta" href={upwork}>
                 Hire me on Upwork <ArrowUpRight />
-              </a>
-              <a className="cta secondary" href="#works">
+              </NewTabLink>
+              <NewTabLink className="cta secondary" href="#works">
                 View work <ArrowDown />
-              </a>
+              </NewTabLink>
             </div>
           </div>
           <div className="portrait">
@@ -334,9 +344,9 @@ export default function Page() {
                 <span key={s}>{s}</span>
               ))}
             </div>
-            <a href="#services">
+            <NewTabLink href="#services">
               Scroll down <ArrowDown size={17} />
-            </a>
+            </NewTabLink>
           </div>
         </section>
         <section id="services">
@@ -368,9 +378,9 @@ export default function Page() {
               </p>
             </article>
           </div>
-          <a className="cta discuss" href="#contact">
+          <NewTabLink className="cta discuss" href="#contact">
             Discuss your project <ArrowRight />
-          </a>
+          </NewTabLink>
           <h2>A little about me.</h2>
           <div className="split reveal">
             <small>Pune, India</small>
@@ -453,15 +463,14 @@ export default function Page() {
             ["React (Basic)", "react"],
             ["SQL (Basic)", "sql"],
           ].map(([s, file]) => (
-            <a
+            <NewTabLink
               className="cert reveal"
               href={asset + file + ".pdf"}
               key={file}
-              target="_blank"
             >
               {s}
               <ArrowUpRight />
-            </a>
+            </NewTabLink>
           ))}
         </section>
         <Contact />
