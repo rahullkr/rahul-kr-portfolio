@@ -836,3 +836,49 @@ footer {
   from { opacity: 0; translate: 0 18px; clip-path: inset(0 0 100%); }
   to { clip-path: inset(0); }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #home h1 em, #home .base span, #services h2, .offers h3 {
+    transition: translate .35s ease, color .3s ease;
+  }
+  #home h1 em:hover, #services h2:hover {
+    translate: 6px 0;
+    color: var(--accent);
+  }
+  #home .base span:hover, .offers article:hover h3 {
+    translate: 0 -4px;
+    color: var(--accent);
+  }
+  .portrait::after { pointer-events: none; }
+  .portrait .photo img {
+    transition: filter .55s ease, scale .55s ease;
+  }
+  .portrait:hover .photo img {
+    filter: grayscale(0) contrast(1.04);
+    scale: 1.045;
+  }
+  .portrait .logo img {
+    transition: scale .35s ease, rotate .35s ease;
+  }
+  .portrait .logo:hover img {
+    scale: 1.16;
+    rotate: -9deg;
+  }
+  #home a svg, #services .discuss svg { transition: translate .3s ease; }
+  #home .cta:hover svg { translate: 3px -3px; }
+  #home .secondary:hover svg, #home .base a:hover svg { translate: 0 4px; }
+  #services .discuss:hover svg { translate: 5px 0; }
+
+  .offers article { position: relative; }
+  .offers article::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .offers article:hover::before { transform: scaleX(1); }
+}
