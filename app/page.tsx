@@ -1,0 +1,444 @@
+"use client";
+import { useEffect, useState, useRef } from "react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ArrowRight,
+  Download,
+  Menu,
+  X,
+  Boxes,
+  TrainFront,
+  MessagesSquare,
+  ListChecks,
+  BrainCircuit,
+  Cloud,
+  Terminal,
+} from "lucide-react";
+import { projects, expertise, git, email, asset } from "./data";
+const nav = ["Home", "About", "Works", "Experience", "Contact"];
+function Preview({ i }: { i: number }) {
+  const Icon = [ListChecks, MessagesSquare, TrainFront, Boxes, BrainCircuit][
+    i - 2
+  ];
+  return i < 2 ? (
+    <img
+      alt={projects[i][0] + " screenshot"}
+      src={asset + (i ? 3 : 0) + ".webp"}
+    />
+  ) : (
+    <div className="art">
+      <Icon size={68} strokeWidth={1.2} />
+      {projects[i][0]}
+    </div>
+  );
+}
+function Works() {
+  const [id, select] = useState(0),
+    dialog = useRef<HTMLDialogElement>(null);
+  const [name, , stack, detail, repo, url] = projects[id];
+  return (
+    <section id="works">
+      <h2>Selected Works.</h2>
+      {projects.map(([title, desc, tech], i) => (
+        <button
+          key={title}
+          className="work reveal"
+          onClick={() => {
+            select(i);
+            dialog.current?.showModal();
+            dialog.current?.scrollTo(0, 0);
+          }}
+          onPointerMove={(e) => {
+            const b = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty(
+              "--x",
+              Math.min(b.width - 180, Math.max(180, e.clientX - b.left + 170)) +
+                "px",
+            );
+            e.currentTarget.style.setProperty("--y", e.clientY - b.top + "px");
+          }}
+        >
+          <small>0{i + 1}</small>
+          <span>
+            <strong>{title}</strong>
+            {desc}
+            <small>{tech}</small>
+          </span>
+          <span className="view">
+            View Project <ArrowUpRight />
+          </span>
+          <span aria-hidden className="preview">
+            <Preview i={i} />
+          </span>
+        </button>
+      ))}
+      <dialog
+        ref={dialog}
+        aria-label="Project details"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+      >
+        <article>
+          <button
+            aria-label="Close project"
+            className="close"
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+          </button>
+          <h3>{name}</h3>
+          <small>{stack}</small>
+          <p>{detail}</p>
+          <div className="links">
+            {url && <a href={url}>View live ↗</a>}
+            {repo && <a href={git + "/" + repo}>GitHub ↗</a>}
+          </div>
+          <Preview i={id} />
+          {id === 0 && (
+            <>
+              <video
+                controls
+                muted
+                playsInline
+                src={asset + "demo.mp4"}
+                aria-label="Pune Startup Arena walkthrough"
+              />
+              {["Startup directory", "Job listings"].map((alt, j) => (
+                <img key={alt} alt={alt} src={asset + (j + 1) + ".webp"} />
+              ))}
+            </>
+          )}
+        </article>
+      </dialog>
+    </section>
+  );
+}
+function Contact() {
+  const [status, set] = useState("");
+  return (
+    <section id="contact">
+      <div className="reveal">
+        <h2>
+          Let's build
+          <br />
+          something useful.
+        </h2>
+        <p>
+          Open to exciting software engineering opportunities, collaborations
+          and challenging engineering problems.
+        </p>
+        <a className="cta" href="#message">
+          Say hello <ArrowRight />
+        </a>
+        <div className="links">
+          <a href={git}>GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/rahul-kumar-16b085207/">
+            LinkedIn ↗
+          </a>
+          <a href={"mailto:" + email}>Email ↗</a>
+        </div>
+      </div>
+      <form
+        id="message"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const form = e.currentTarget,
+            data = new FormData(form);
+          if ([...data.values()].some((v) => !String(v).trim()))
+            return set("Please complete every field.");
+          set("Sending…");
+          try {
+            data.append("_subject", "Portfolio — " + data.get("subject"));
+            const res = await fetch("https://formsubmit.co/ajax/" + email, {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body: data,
+              signal: AbortSignal.timeout(15000),
+            });
+            const result = await res.json();
+            if (
+              !res.ok ||
+              String(result.success) !== "true" ||
+              /activat|confirm your email/i.test(result.message)
+            )
+              throw Error();
+            set("Thanks! Your message was submitted.");
+            form.reset();
+          } catch {
+            set("Delivery couldn’t be confirmed. Please email me directly.");
+          }
+        }}
+      >
+        {["Name", "Email", "Subject", "Message"].map((label) => (
+          <label key={label}>
+            {label}
+            {label === "Message" ? (
+              <textarea required name="message" rows={4} />
+            ) : (
+              <input
+                required
+                name={label.toLowerCase()}
+                type={label === "Email" ? "email" : "text"}
+              />
+            )}
+          </label>
+        ))}
+        <button className="cta" disabled={status === "Sending…"}>
+          Send message <ArrowUpRight />
+        </button>
+        <div role="status">{status}</div>
+        <a href={"mailto:" + email}>{email}</a>
+      </form>
+      <footer>
+        © {new Date().getFullYear()} Rahul Kumar
+        <a href="#home">Back to top ↑</a>
+      </footer>
+    </section>
+  );
+}
+export default function Page() {
+  const [open, toggle] = useState(false),
+    [current, mark] = useState("Home");
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("shown");
+          observer.unobserve(e.target);
+        }
+      }),
+    );
+    document
+      .querySelectorAll(".reveal,h2")
+      .forEach((el) => observer.observe(el));
+    const scroll = () =>
+      mark(
+        nav
+          .filter(
+            (n) =>
+              document.getElementById(n.toLowerCase())!.getBoundingClientRect()
+                .top <
+              innerHeight * 0.4,
+          )
+          .pop() || "Home",
+      );
+    scroll();
+    window.addEventListener("scroll", scroll);
+    const move = (e: PointerEvent) => {
+      if (
+        e.pointerType !== "mouse" ||
+        matchMedia("(prefers-reduced-motion:reduce)").matches
+      )
+        return;
+      document.documentElement.style.setProperty(
+        "--shift",
+        12 * (e.clientX / innerWidth - 0.5) + "px",
+      );
+      document.querySelectorAll<HTMLElement>(".cta").forEach((el) => {
+        const r = el.getBoundingClientRect(),
+          x = e.clientX - r.left - r.width / 2,
+          y = e.clientY - r.top - r.height / 2;
+        el.style.translate =
+          Math.abs(x) < r.width / 2 && Math.abs(y) < 32
+            ? x * 0.08 + "px " + y * 0.18 + "px"
+            : "0px";
+      });
+    };
+    window.addEventListener("pointermove", move);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("pointermove", move);
+    };
+  }, []);
+  return (
+    <>
+      <header
+        onKeyDown={(e) => {
+          if (e.key === "Escape") toggle(false);
+        }}
+      >
+        <a href="#home" className="brand" onClick={() => toggle(false)}>
+          RK<b>.</b>
+        </a>
+        <nav className={open ? "open" : ""}>
+          {nav.map((n) => (
+            <a
+              key={n}
+              href={"#" + n.toLowerCase()}
+              aria-current={current === n ? "location" : undefined}
+              onClick={() => toggle(false)}
+            >
+              {n}
+            </a>
+          ))}
+        </nav>
+        <a className="resume" href={asset + "resume.pdf"} target="_blank">
+          Resume <ArrowUpRight size={17} />
+        </a>
+        <button
+          className="menu"
+          aria-label="Navigation"
+          aria-expanded={open}
+          onClick={() => toggle(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+      </header>
+      <main>
+        <section id="home">
+          <div className="intro">
+            <h1>
+              {["Hi,", "I'm Rahul Kumar", "Software Engineer"].map((s, i) => (
+                <span key={s}>
+                  <em>
+                    {s}
+                    {i > 0 && <b>.</b>}
+                  </em>
+                </span>
+              ))}
+            </h1>
+            <p>
+              Building scalable backend systems, intelligent applications and
+              software that solves real-world problems.
+            </p>
+            <div className="actions">
+              <a className="cta" href="#works">
+                See my works <ArrowDown />
+              </a>
+              <a
+                className="cta secondary"
+                href={asset + "resume.pdf"}
+                download="Rahul-Kumar-Resume.pdf"
+              >
+                Download resume <Download />
+              </a>
+            </div>
+          </div>
+          <div className="portrait">
+            <div className="photo">
+              <img src={asset + "rahul.webp"} alt="Rahul Kumar" />
+            </div>
+            {["java", "spring", "docker", "nodejs", "postgresql"].map((n) => (
+              <div key={n} className={"logo " + n}>
+                <img src={asset + n + ".svg"} alt={n} />
+              </div>
+            ))}
+          </div>
+          <div className="base">
+            <div>
+              {[
+                "Backend Engineering",
+                "Java & Spring Boot",
+                "Node.js",
+                "Cloud & Distributed Systems",
+              ].map((s) => (
+                <span key={s}>{s}</span>
+              ))}
+            </div>
+            <a href="#about">
+              Scroll down <ArrowDown size={17} />
+            </a>
+          </div>
+        </section>
+        <section id="about">
+          <h2>A little about me.</h2>
+          <div className="split reveal">
+            <small>Pune, India</small>
+            <div>
+              <h3>
+                I build backend systems that teams can rely on and maintain.
+              </h3>
+              <p>
+                At TCS, I work on the WIRE platform. I like tracing slow
+                requests from the API down to the database, finding repeated
+                work and making the results easier to test.
+              </p>
+              <p>
+                Outside work, I explore algorithms and automation, build
+                developer tools and map Pune’s startup community.
+              </p>
+              <small>
+                B.Tech in Computer Science & Engineering · Kamla Nehru Institute
+                of Technology · 2020–2024
+              </small>
+            </div>
+          </div>
+          <h3>Technical expertise.</h3>
+          {expertise.map(([category, items, icon], i) => (
+            <div className="skill reveal" key={category}>
+              {icon ? (
+                <img src={asset + icon + ".svg"} alt="" />
+              ) : i === 3 ? (
+                <Cloud />
+              ) : (
+                <Terminal />
+              )}
+              <strong>{category}</strong>
+              {items}
+            </div>
+          ))}
+        </section>
+        <Works />
+        <section id="experience">
+          <h2>Where I've been.</h2>
+          <div className="timeline reveal">
+            <div className="split">
+              <small>Aug 2024 — Present</small>
+              <div>
+                <h3>Tata Consultancy Services</h3>
+                <strong>Software Engineer / RPA Developer</strong>
+                <p>
+                  On WIRE, I cut device searches from about five minutes to 1–2
+                  seconds with three PostgreSQL partial indexes and parallel ECU
+                  lookups. Removing duplicates reduced enrichment calls from 200
+                  to 50.
+                </p>
+                <p>
+                  I built eight REST APIs for Hot Request, added email
+                  notifications and audit triggers, and raised test coverage
+                  from 45% to 80% with JUnit and Mockito.
+                </p>
+                <small>
+                  Java · Spring Boot · Docker · Azure Container Apps · GitHub
+                  Actions
+                </small>
+              </div>
+            </div>
+            <div className="split">
+              <small>Sep — Dec 2024</small>
+              <div>
+                <h3>BeanBytes</h3>
+                <strong>Frontend Developer Intern</strong>
+                <p>
+                  I built React interfaces with Material UI and Ant Design and
+                  connected them to REST APIs.
+                </p>
+              </div>
+            </div>
+          </div>
+          <h3>Certifications.</h3>
+          {[
+            ["Claude Certified Developer – Foundations", "ClaudeCertified"],
+            ["REST API (Intermediate)", "rest"],
+            ["React (Basic)", "react"],
+            ["SQL (Basic)", "sql"],
+          ].map(([s, file]) => (
+            <a
+              className="cert reveal"
+              href={asset + file + ".pdf"}
+              key={file}
+              target="_blank"
+            >
+              {s}
+              <ArrowUpRight />
+            </a>
+          ))}
+        </section>
+        <Contact />
+      </main>
+    </>
+  );
+}
