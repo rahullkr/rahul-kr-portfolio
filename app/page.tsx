@@ -1,4 +1,5 @@
 "use client";
+import { gsap } from "gsap";
 import { useEffect, useState, useRef } from "react";
 import {
   ArrowDown,
@@ -6,6 +7,7 @@ import {
   ArrowRight,
   Menu,
   X,
+  UserRound, Mail, Tag, MessageSquare, Check,
   Boxes,
   Cloud,
   Terminal,
@@ -112,7 +114,60 @@ function Works() {
     </section>
   );
 }
+const fieldIcons = [UserRound, Mail, Tag, MessageSquare];
+
 function Contact() {
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const form = formRef.current!;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const fields = Array.from(form.querySelectorAll<HTMLElement>(".field"));
+      const events = new AbortController();
+      const options = { signal: events.signal };
+      const entrance = gsap.from(fields, {
+        paused: true, opacity: 0.15, y: 46, rotationX: -32,
+        transformPerspective: 850, duration: 0.85, stagger: 0.11,
+        ease: "power3.out", clearProps: "opacity,transform",
+      });
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          entrance.play();
+          observer.disconnect();
+        }
+      });
+      observer.observe(form);
+      form.addEventListener("focusin", () => entrance.progress(1), options);
+      fields.forEach((field) => {
+        const light = field.querySelector<HTMLElement>(".light")!;
+        const panel = field.querySelector<HTMLElement>(".panel")!;
+        const follow = { duration: 0.38, ease: "power3.out" };
+        const x = gsap.quickTo(light, "x", follow);
+        const y = gsap.quickTo(light, "y", follow);
+        gsap.set(panel, { transformPerspective: 900 });
+        const tilt = gsap.quickTo(panel, "rotationY", follow);
+        const lift = gsap.quickTo(panel, "rotationX", follow);
+        const reset = () => { tilt(0); lift(0); };
+        field.addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "mouse") return;
+          const rect = field.getBoundingClientRect();
+          const dx = e.clientX - rect.left;
+          const dy = e.clientY - rect.top;
+          x(dx);
+          y(dy);
+          if (!field.matches(":focus-within")) {
+            tilt((dx / rect.width - 0.5) * 5);
+            lift((0.5 - dy / rect.height) * 9);
+          }
+        }, options);
+        field.addEventListener("pointerleave", reset, options);
+        field.addEventListener("focusin", reset, options);
+      });
+      return () => { observer.disconnect(); events.abort(); };
+    });
+    return () => media.revert();
+  }, []);
+
   const [status, set] = useState("");
   return (
     <section id="contact">
@@ -138,6 +193,7 @@ function Contact() {
         </div>
       </div>
       <form
+        ref={formRef}
         id="message"
         onSubmit={async (e) => {
           e.preventDefault();
@@ -176,9 +232,14 @@ function Contact() {
           }
         }}
       >
-        {["Name", "Email", "Subject", "Message"].map((label) => (
-          <label key={label}>
-            {label}
+        {["Name", "Email", "Subject", "Message"].map((label, index) => {
+          const Icon = fieldIcons[index];
+          return (
+          <label key={label} className="field">
+            <span className="panel">
+              <span className="light" aria-hidden="true" />
+              <span className="caption"><Icon size={18} aria-hidden="true" />{label}</span>
+              <Check className="tick" size={20} aria-hidden="true" />
             {label === "Message" ? (
               <textarea required name="message" rows={4} />
             ) : (
@@ -188,8 +249,10 @@ function Contact() {
                 type={label === "Email" ? "email" : "text"}
               />
             )}
+            </span>
           </label>
-        ))}
+          );
+        })}
         <button className="cta" disabled={status.startsWith("Sending")}>
           Send message <ArrowUpRight />
         </button>

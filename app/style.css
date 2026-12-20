@@ -528,34 +528,83 @@ form {
   margin: 110px auto;
   scroll-margin-top: 35px;
 }
-input,
-textarea {
+.field {
   display: block;
+  margin-bottom: 18px;
+  cursor: text;
+}
+.panel {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg,#222,#181818);
+  border: 1px solid #555;
+  border-radius: 16px;
+}
+.light {
+  position: absolute;
+  pointer-events: none;
+  width: 440px;
+  height: 300px;
+  top: -150px;
+  left: -220px;
+  opacity: 0;
+  background: radial-gradient(ellipse, #ff692e40, transparent 70%);
+}
+.caption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 20px 0;
+  font-size: 15px;
+  color: #eee;
+}
+.tick {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  color: #83eabe;
+  transform: scale(0) rotate(-90deg);
+}
+.panel:has(:valid) .tick { transform: scale(1); }
+.panel :is(input,textarea) {
+  display: block;
+  position: relative;
   width: 100%;
-  background: #191919;
-  border: 1px solid #686868;
-  border-radius: 8px;
+  background: transparent;
+  border: none;
   box-sizing: border-box;
-  margin-top: 8px;
-  padding: 12px 14px;
-  caret-color: #ff926e;
+  padding: 7px 20px 14px;
   color: white;
+  caret-color: #ff926e;
   font: inherit;
-  margin-bottom: 25px;
   resize: vertical;
+  outline: none;
 }
-#contact label:hover :is(input, textarea),
-#contact :is(input, textarea):focus {
-  background: #303030;
-  border-color: var(--accent);
+.panel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg,transparent,var(--accent),#ffc295,var(--accent),transparent);
+  transform: scaleX(0);
 }
-#contact :is(input, textarea):focus {
-  outline: 2px solid #ff926e;
+.field:hover .panel { border-color: #ff946c; background-color: #333; }
+.panel:focus-within {
+  outline: 2px solid #ff996e;
   outline-offset: 3px;
+  box-shadow: 0 10px 34px #ff62251a;
 }
+.field:is(:hover,:focus-within) .caption { color: #ffab85; }
+.panel:focus-within::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: no-preference) {
-  #contact :is(input, textarea) {
-    transition: background-color 180ms, border-color 180ms;
+  .panel,.light,.caption { transition: border-color .3s, box-shadow .4s, opacity .35s, color .3s; }
+  .panel::after,.tick,.caption svg { transition: transform .55s cubic-bezier(.22,1.45,.36,1); }
+  .field:is(:hover,:focus-within) .caption svg { transform: rotate(-12deg) scale(1.2); }
+  @media (hover:hover) {
+    .field:hover .light { opacity: 1; }
   }
 }
 form a {
