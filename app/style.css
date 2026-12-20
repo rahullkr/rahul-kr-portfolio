@@ -532,13 +532,31 @@ input,
 textarea {
   display: block;
   width: 100%;
-  background: none;
-  border: none;
-  border-bottom: 1px solid #666;
+  background: #191919;
+  border: 1px solid #686868;
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 12px 14px;
+  caret-color: #ff926e;
   color: white;
   font: inherit;
   margin-bottom: 25px;
   resize: vertical;
+}
+#contact label:hover :is(input, textarea),
+#contact :is(input, textarea):focus {
+  background: #303030;
+  border-color: var(--accent);
+}
+#contact :is(input, textarea):focus {
+  outline: 2px solid #ff926e;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #contact :is(input, textarea) {
+    transition: background-color 180ms, border-color 180ms;
+  }
 }
 form a {
   text-decoration: underline;
