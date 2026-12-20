@@ -832,29 +832,6 @@ footer {
     scale: 1 1;
   }
 }
-@keyframes drift {
-  to {
-    translate: 0 10vh;
-    scale: 0.86;
-    opacity: 0.2;
-  }
-}
-@keyframes slideIn {
-  from {
-    translate: -5vw 30px;
-  }
-  to {
-    translate: 0 0;
-  }
-}
-@keyframes approach {
-  from {
-    scale: 0.91;
-  }
-  to {
-    scale: 1;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     header:after {
@@ -869,26 +846,8 @@ footer {
       animation: progress linear both;
       animation-timeline: scroll(root);
     }
-    #home .photo {
-      animation: drift linear forwards;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
     }
-    main section h2,
-    .skill {
-      animation: slideIn linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 32%;
-    }
-    .work,
-    .offers article,
-    .split,
-    form {
-      animation: approach linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 38%;
-    }
-  }
+
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -948,4 +907,10 @@ footer {
     transition: transform .45s cubic-bezier(.2,.8,.2,1);
   }
   .offers article:hover::before { transform: scaleX(1); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .offers article:hover, .work:hover {
+    background-image: radial-gradient(260px circle at var(--light-x) var(--light-y), #ff542128, transparent);
+  }
+  .work strong { display:block; }
 }

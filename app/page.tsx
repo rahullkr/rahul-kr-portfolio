@@ -1,4 +1,5 @@
 "use client";
+import { setupMotion } from './motion';
 import { gsap } from "gsap";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -267,6 +268,7 @@ function Contact() {
   );
 }
 export default function Page() {
+  useEffect(setupMotion, []);
   const [open, toggle] = useState(false),
     [current, mark] = useState("Home");
   useEffect(() => {
