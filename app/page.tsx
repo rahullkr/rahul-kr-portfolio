@@ -204,7 +204,7 @@ export default function Page() {
       }),
     );
     document
-      .querySelectorAll(".reveal,h2")
+      .querySelectorAll(".reveal,h2,.base span,.offers h3")
       .forEach((el) => observer.observe(el));
     const scroll = () =>
       mark(
@@ -322,7 +322,7 @@ export default function Page() {
               {[
                 "Backend Engineering",
                 "Java & Spring Boot",
-                "Node.js",
+                "API Development",
                 "Cloud & Distributed Systems",
               ].map((s) => (
                 <span key={s}>{s}</span>

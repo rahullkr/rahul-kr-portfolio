@@ -823,3 +823,16 @@ footer {
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .base span.shown, .offers h3.shown {
+    animation: headingRise .75s cubic-bezier(.2,.8,.2,1) var(--heading-delay, 0s) backwards;
+  }
+  .base span:nth-child(2), .offers article:nth-child(2) h3 { --heading-delay: .12s; }
+  .base span:nth-child(3), .offers article:nth-child(3) h3 { --heading-delay: .24s; }
+  .base span:nth-child(4) { --heading-delay: .36s; }
+}
+@keyframes headingRise {
+  from { opacity: 0; translate: 0 18px; clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
