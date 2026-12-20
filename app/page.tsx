@@ -141,14 +141,18 @@ function Contact() {
             data = new FormData(form);
           if ([...data.values()].some((v) => !String(v).trim()))
             return set("Please complete every field.");
+          if (status.startsWith("Sending")) return;
           set("Sending…");
+          const timer = window.setTimeout(() => {
+            set("Sending… This is taking longer than usual. Please keep this page open.");
+          }, 10000);
           try {
             data.append("_subject", "Portfolio — " + data.get("subject"));
             const res = await fetch("https://formsubmit.co/ajax/" + email, {
               method: "POST",
               headers: { Accept: "application/json" },
               body: data,
-              signal: AbortSignal.timeout(15000),
+              signal: AbortSignal.timeout(120000),
             });
             const result = await res.json();
             if (
@@ -161,6 +165,8 @@ function Contact() {
             form.reset();
           } catch {
             set("Delivery couldn’t be confirmed. Please email me directly.");
+          } finally {
+            window.clearTimeout(timer);
           }
         }}
       >
@@ -178,7 +184,7 @@ function Contact() {
             )}
           </label>
         ))}
-        <button className="cta" disabled={status === "Sending…"}>
+        <button className="cta" disabled={status.startsWith("Sending")}>
           Send message <ArrowUpRight />
         </button>
         <div role="status">{status}</div>
