@@ -706,3 +706,120 @@ footer {
     flex: none;
   }
 }
+.available {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.available:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: #148451;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #14845118;
+  margin-left: 5px;
+}
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4vw;
+}
+.offers article {
+  border-top: var(--line);
+  padding-top: 20px;
+}
+.offers h3 {
+  margin: 18px 0;
+  font-size: clamp(22px, 2vw, 36px);
+}
+.offers p {
+  margin: 0;
+}
+.discuss {
+  margin: 44px 0 110px;
+}
+#contact .links {
+  flex-wrap: wrap;
+  gap: 16px 26px;
+}
+.actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 800px) {
+  .offers {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .discuss {
+    margin-bottom: 75px;
+  }
+}
+@keyframes progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 10vh;
+    scale: 0.86;
+    opacity: 0.2;
+  }
+}
+@keyframes slideIn {
+  from {
+    translate: -5vw 30px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes approach {
+  from {
+    scale: 0.91;
+  }
+  to {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    header:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+    #home .photo {
+      animation: drift linear forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    main section h2,
+    .skill {
+      animation: slideIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+    .work,
+    .offers article,
+    .split,
+    form {
+      animation: approach linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}

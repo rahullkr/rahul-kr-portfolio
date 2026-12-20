@@ -1,8 +1,8 @@
 import "@fontsource-variable/manrope";
 import "./style.css";
-const title = "Rahul Kumar — Software Engineer";
+const title = "Rahul Kumar — Freelance Web Developer";
 const description =
-  "Java and Spring Boot engineer in Pune. Explore my backend systems, developer tools and work at Tata Consultancy Services.";
+  "Hire Rahul Kumar for web apps, API integrations and database performance fixes. Explore selected projects or discuss your brief on Upwork.";
 export const metadata = {
   title,
   description,

@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   ArrowRight,
-  Download,
   Menu,
   X,
   Boxes,
@@ -12,7 +11,8 @@ import {
   Terminal,
 } from "lucide-react";
 import { projects, expertise, git, email, asset } from "./data";
-const nav = ["Home", "About", "Works", "Experience", "Contact"];
+const upwork = "https://www.upwork.com/freelancers/~01df5a2096782e9c5e";
+const nav = ["Home", "Services", "Works", "Experience", "Contact"];
 function Preview({ i }: { i: number }) {
   return i < 2 ? (
     <img
@@ -119,13 +119,13 @@ function Contact() {
           something useful.
         </h2>
         <p>
-          Open to exciting software engineering opportunities, collaborations
-          and challenging engineering problems.
+          Tell me what you want to build or fix, your timeline and your budget.
         </p>
-        <a className="cta" href="#message">
-          Say hello <ArrowRight />
+        <a className="cta" href={upwork}>
+          Hire me on Upwork <ArrowUpRight />
         </a>
         <div className="links">
+          <a href="#message">Send a brief ↓</a>
           <a href={git}>GitHub ↗</a>
           <a href="https://www.linkedin.com/in/rahul-kumar-16b085207/">
             LinkedIn ↗
@@ -283,30 +283,27 @@ export default function Page() {
       <main>
         <section id="home">
           <div className="intro">
+            <div className="available">Available for freelance projects</div>
             <h1>
-              {["Hi,", "I'm Rahul Kumar", "Software Engineer"].map((s, i) => (
+              {["Rahul Kumar", "Freelance", "Web Developer"].map((s, i) => (
                 <span key={s}>
                   <em>
                     {s}
-                    {i > 0 && <b>.</b>}
+                    {i !== 1 && <b>.</b>}
                   </em>
                 </span>
               ))}
             </h1>
             <p>
-              Building scalable backend systems, intelligent applications and
-              software that solves real-world problems.
+              I build web apps, connect APIs and speed up databases. At TCS, I
+              cut device search time from five minutes to 1–2 seconds.
             </p>
             <div className="actions">
-              <a className="cta" href="#works">
-                See my works <ArrowDown />
+              <a className="cta" href={upwork}>
+                Hire me on Upwork <ArrowUpRight />
               </a>
-              <a
-                className="cta secondary"
-                href={asset + "resume.pdf"}
-                download="Rahul-Kumar-Resume.pdf"
-              >
-                Download resume <Download />
+              <a className="cta secondary" href="#works">
+                View work <ArrowDown />
               </a>
             </div>
           </div>
@@ -331,12 +328,43 @@ export default function Page() {
                 <span key={s}>{s}</span>
               ))}
             </div>
-            <a href="#about">
+            <a href="#services">
               Scroll down <ArrowDown size={17} />
             </a>
           </div>
         </section>
-        <section id="about">
+        <section id="services">
+          <h2>How I can help.</h2>
+          <div className="offers">
+            <article className="reveal">
+              <b>01</b>
+              <h3>Web apps &amp; MVPs</h3>
+              <p>
+                Launch a first version your customers can use, from a searchable
+                directory to a booking portal with sign-in and an admin
+                dashboard.
+              </p>
+            </article>
+            <article className="reveal">
+              <b>02</b>
+              <h3>API integrations</h3>
+              <p>
+                Skip the manual data entry. I connect your tools so a new order
+                can update stock and alert your team automatically.
+              </p>
+            </article>
+            <article className="reveal">
+              <b>03</b>
+              <h3>Performance fixes</h3>
+              <p>
+                I trace slow pages back to API calls and database queries, fix
+                the bottleneck and show you the before-and-after timings.
+              </p>
+            </article>
+          </div>
+          <a className="cta discuss" href="#contact">
+            Discuss your project <ArrowRight />
+          </a>
           <h2>A little about me.</h2>
           <div className="split reveal">
             <small>Pune, India</small>
